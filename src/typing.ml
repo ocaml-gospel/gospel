@@ -874,6 +874,10 @@ let process_function kid crcm ns f =
   let spec =
     Option.map
       (fun (spec : Uast.fun_spec) ->
+        (match spec.fun_xpost with
+         | [] -> ()
+         | (loc, _) :: _ ->
+             error_report ~loc "A logical function cannot raise exceptions");
         let req = List.map (fmla kid crcm ns env) spec.fun_req in
         let ens = List.map (fmla kid crcm ns env) spec.fun_ens in
         let variant =

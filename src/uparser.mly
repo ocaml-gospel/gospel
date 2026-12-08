@@ -60,6 +60,7 @@
     fun_req = [];
     fun_ens = [];
     fun_variant = [];
+    fun_xpost = [];
     fun_coer = false;
     fun_text = "";
     fun_loc = Location.none;
@@ -228,6 +229,9 @@ nonempty_func_spec:
   { { bd with fun_variant = t :: bd.fun_variant } }
 | COERCION bd=func_spec_no_header
   { { bd with fun_coer = true } }
+| RAISES r=bar_list1(raises) bd=func_spec_no_header
+  { let xp = mk_loc $loc(r), r in
+    { bd with fun_xpost = xp :: bd.fun_xpost } }
 ;
 
 type_spec:
