@@ -327,8 +327,11 @@ and s_expression ~filename expr =
     |> Option.map snd
   in
   let s_spec =
-    let spec, _ = get_spec_attr attributes in
-    fun_spec spec in
+    match expr.pexp_desc with
+    | Pexp_while _ | Pexp_for _ -> None
+    | _ ->
+        let spec, _ = get_spec_attr attributes in
+        fun_spec spec in
   let lbl_expr (lbl, expr) = (lbl, s_expression expr) in
   let longid_expr (id, expr) = (id, s_expression expr) in
   let spec_of_ppat {ppat_attributes; _} =

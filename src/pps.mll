@@ -71,6 +71,8 @@ rule scan = parse
       loop lexbuf;
       scan lexbuf
     }
+  | (['a'-'z' 'A'-'Z' '0'-'9' '_' '\'']+) as w
+      { Buffer.add_string buf w; scan lexbuf }
   | "(*@"
       {
         push ();
@@ -116,6 +118,8 @@ and loop = parse
       Buffer.add_string buf k;
       push ()
     }
+  | (['a'-'z' 'A'-'Z' '0'-'9' '_' '\'']+) as w
+    { Buffer.add_string buf w; loop lexbuf }
   | _ as c { Buffer.add_char buf c; loop lexbuf }
   | eof { failwith "Erro" }
 
