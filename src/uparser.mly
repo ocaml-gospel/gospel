@@ -206,6 +206,8 @@ ind_case:
 
 func_name:
 | lident_rich {$1}
+| LEFTPAR BANGBANG RIGHTPAR
+  { mk_pid (prefix "!!") $loc }
 | LEFTPAR LEFTBRCRIGHTBRC RIGHTPAR
   { mk_pid (mixfix "{}") $loc }
 | LEFTPAR LEFTBRCCOLON UNDERSCORE COLONRIGHTBRC RIGHTPAR
