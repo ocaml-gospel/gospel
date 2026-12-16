@@ -5,6 +5,7 @@ type t =
   | Other of string
   | Spaces of string
   | LoopHead of string
+  | Case of string
 
   let queue = Queue.create ()
   let buf = Buffer.create 1024
@@ -36,6 +37,8 @@ type t =
     Fmt.str "%s%s[@@@@gospel {|%s|}]%s" o sp s (print l)
   | Other o :: Spaces sp :: LoopHead h :: Other o' :: Spec s :: l ->
     Fmt.str "%s%s%s[@@gospel {|%s|}]%s%s" o sp h s o' (print l)
+  | Case s :: l ->
+    Fmt.str "[%%gospel {|%s|}];%s" s (print l)
   | (Other s | Spaces s | LoopHead s) :: l ->
     Fmt.str "%s%s" s (print l)
   | [] -> ""
@@ -73,6 +76,16 @@ rule scan = parse
     }
   | (['a'-'z' 'A'-'Z' '0'-'9' '_' '\'']+) as w
       { Buffer.add_string buf w; scan lexbuf }
+  | ("->" space*) as k "(*@"
+      {
+        Buffer.add_string buf k;
+        push ();
+        comment lexbuf;
+        let s = Buffer.contents buf in
+        Buffer.clear buf;
+        Queue.push (Case s) queue;
+        scan lexbuf
+      }
   | "(*@"
       {
         push ();

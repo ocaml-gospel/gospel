@@ -340,8 +340,13 @@ and s_expression ~filename expr =
   let case { pc_lhs; pc_guard; pc_rhs } =
     let spc_lhs = pc_lhs in
     let spc_guard = Option.map s_expression pc_guard in
+    let spc_spec, pc_rhs = match pc_rhs.pexp_desc with
+      | Pexp_sequence ({ pexp_desc = Pexp_extension (attr_name, attr_payload);
+                         pexp_loc = attr_loc; _ }, e)
+        when attr_name.txt = "gospel" ->
+          fun_spec (Some { attr_name; attr_payload; attr_loc }), e
+      | _ -> spec_of_ppat spc_lhs, pc_rhs in
     let spc_rhs = s_expression pc_rhs in
-    let spc_spec = spec_of_ppat spc_lhs in
     { spc_lhs; spc_guard; spc_rhs; spc_spec } in
   let spexp_desc = function
     | Pexp_ident id -> Sexp_ident id
