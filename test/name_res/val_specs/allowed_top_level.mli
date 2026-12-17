@@ -25,7 +25,8 @@ val f3 : int -> unit
 (*@ f3 y
     consumes x
     requires x = 0
-    ensures x = 0 *)
+    ensures x = 0
+    produces x *)
 
 module M : sig
   type t

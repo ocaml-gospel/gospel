@@ -1022,7 +1022,12 @@ let add_values_env hd_args hd_rets lenv defs args rets consumes produces
         let vars, pre_env, post_env = process_header pre_env post_env vals t in
         (var :: vars, pre_env, post_env)
   in
-  let args, pre_env, post_env = process_header lenv lenv args hd_args in
+  (* Pre- and post-environments need independent mutable ownership tables. *)
+  let pre_lenv = { lenv with ocaml_vals = Ident.IdTable.create 100 } in
+  let post_lenv = { lenv with ocaml_vals = Ident.IdTable.create 100 } in
+  let args, pre_env, post_env =
+    process_header pre_lenv post_lenv args hd_args
+  in
   let rets, pre_env, post_env = process_header pre_env post_env rets hd_rets in
   (args, rets, pre_env, post_env)
 
