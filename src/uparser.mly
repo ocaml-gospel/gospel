@@ -314,7 +314,7 @@ val_spec_pre:
 | REQUIRES t=term bd=val_spec_pre_empty
   { { bd with sp_pre = t :: bd.sp_pre } }
 | CHECKS t=term bd=val_spec_pre_empty
-  { { bd with sp_pre = t :: bd.sp_checks } }
+  { { bd with sp_checks = t :: bd.sp_checks } }
 | PURE bd=val_spec_pre_empty
   { { bd with sp_pure = true } }
 | DIVERGES bd=val_spec_pre_empty
