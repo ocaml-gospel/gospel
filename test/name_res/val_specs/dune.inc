@@ -35,6 +35,34 @@
   (:checker %{project_root}/test/utils/testchecker.exe)
        _gospel)
  (action
+  (with-outputs-to consumed_global_post.mli.output
+   (run %{checker} %{dep:consumed_global_post.mli}))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff consumed_global_post.mli consumed_global_post.mli.output)))
+
+(rule
+ (deps
+  %{bin:gospel}
+  (:checker %{project_root}/test/utils/testchecker.exe)
+       _gospel)
+ (action
+  (with-outputs-to consumed_produced_global.mli.output
+   (run %{checker} %{dep:consumed_produced_global.mli}))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff consumed_produced_global.mli consumed_produced_global.mli.output)))
+
+(rule
+ (deps
+  %{bin:gospel}
+  (:checker %{project_root}/test/utils/testchecker.exe)
+       _gospel)
+ (action
   (with-outputs-to invalid_header_nm.mli.output
    (run %{checker} %{dep:invalid_header_nm.mli}))))
 
@@ -196,4 +224,18 @@
  (alias runtest)
  (action
   (diff own_ghost3.mli own_ghost3.mli.output)))
+
+(rule
+ (deps
+  %{bin:gospel}
+  (:checker %{project_root}/test/utils/testchecker.exe)
+       _gospel)
+ (action
+  (with-outputs-to xconsumed_global_post.mli.output
+   (run %{checker} %{dep:xconsumed_global_post.mli}))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff xconsumed_global_post.mli xconsumed_global_post.mli.output)))
 
