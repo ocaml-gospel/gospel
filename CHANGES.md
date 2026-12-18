@@ -23,6 +23,9 @@
 
 ## Improved
 
+- Fix the placement of `checks` and `ensures` clauses in typed value
+  specifications
+  [\#512](https://github.com/ocaml-gospel/gospel/pull/512)
 - Fix uast printer on infix symbols
   [\#503](https://github.com/ocaml-gospel/gospel/pull/503)
 - Fix filename for `check_file` output
