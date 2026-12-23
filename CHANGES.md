@@ -23,6 +23,9 @@
 
 ## Improved
 
+- Fix type mismatch when a type alias is used in a model, by replacing type
+  variables in the expansion of the alias
+  [\#481](https://github.com/ocaml-gospel/gospel/issues/481)
 - Fix uast printer on infix symbols
   [\#503](https://github.com/ocaml-gospel/gospel/pull/503)
 - Fix filename for `check_file` output
