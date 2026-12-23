@@ -55,3 +55,16 @@
 (*@ type 'a t11 = 'a *)
 
 (*@ predicate test10 (x : 'a t11) (y : 'a) = x = y *)
+
+type ('a, 'b) t12
+(*@ mutable model : ('a * 'b) Sequence.t *)
+
+val add12 : ('a, 'b) t12 -> 'a -> 'b -> unit
+(*@ add12 s a b
+    modifies s
+    ensures s = Sequence.cons (a, b) (old s) *)
+
+val add12_int : (int, 'b) t12 -> 'b -> unit
+(*@ add12_int s b
+    modifies s
+    ensures s = Sequence.cons (1, b) (old s) *)

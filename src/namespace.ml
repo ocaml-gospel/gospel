@@ -295,7 +295,11 @@ let rec map_tvars var_tbl alias =
          table [var_tbl]. *)
       Tbl.find var_tbl id.id_tag
   | PTarrow (t1, t2) -> PTarrow (map_tvars t1, map_tvars t2)
-  | PTtyapp (q, l) -> PTtyapp (q, List.map map_tvars l)
+  | PTtyapp (q, l) ->
+      (* The expansion of an abbreviation also mentions type variables, which
+         must be replaced too. *)
+      let app_alias = Option.map map_tvars q.app_alias in
+      PTtyapp ({ q with app_alias }, List.map map_tvars l)
   | PTtuple l -> PTtuple (List.map map_tvars l)
 
 let resolve_application ~ocaml env q l =
